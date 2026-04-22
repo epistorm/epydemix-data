@@ -7,7 +7,7 @@
 
 **[Documentation](https://epydemix.readthedocs.io/en/latest/)** | **[Website](https://www.epydemix.org/)** | **[Tutorials](https://github.com/epistorm/epydemix/tree/main/tutorials)**
 
-This repository contains real-world population data and contact matrices used for epidemic modeling and simulation in the [**epydemix**](https://github.com/epistorm/epydemix/tree/main) python package. The data covers demographic distributions and various contact matrices for more than $400$ regions worldwide.
+This repository contains real-world population data and contact matrices used for epidemic modeling and simulation in the [**epydemix**](https://github.com/epistorm/epydemix/tree/main) python package. The data covers demographic distributions and various contact matrices for more than $3{,}500$ regions worldwide, including national, state/province, and county-level data.
 
 The contact matrices indicate interactions between individuals in different contexts (e.g., home, work, school, community) and are sourced from the following studies:
 - [Inferring high-resolution human mixing patterns for disease modeling](https://www.nature.com/articles/s41467-020-20544-y) (`mistry_2021`)
@@ -37,6 +37,17 @@ The file contains the following information:
 - **Primary Contact Source**: The default contact matrix source used by **Epydemix** for each location. If a specific contact source isn't specified, **Epydemix** will attempt to import the primary source listed. When available, Mistry 2021 is prioritized as the primary source, followed by Prem 2021, and then Prem 2017.
 - **Contact Sources**: A pipe-separated list of all available contact matrix sources for each location (e.g., `prem_2021|prem_2017`). Some locations may have multiple sources, while others may only have one.
 - **Population Data Source**: The source of demographic data, such as the [United Nations World Population Prospects 2024](https://population.un.org/wpp/) and the [US Census Bureau](https://api.census.gov/data/2023/pep/charv) (2023).
+- **Level**: Geographic granularity — `0` for country, `1` for state/province/region, `2` for county (US only).
+
+#### Location Naming Convention
+
+Location names use `_` for spaces within a name and `__` (double underscore) to separate geographic hierarchy levels:
+
+| Level | Example |
+|-------|---------|
+| 0 — Country | `United_States`, `South_Africa` |
+| 1 — State/Province | `United_States__Alabama`, `United_States__New_Hampshire`, `Australia__New_South_Wales` |
+| 2 — County (US only) | `United_States__Alabama__Autauga_County`, `United_States__Maryland__St_Marys_County` |
 
 
 ### Example Folder Structure: `United_States`
@@ -75,6 +86,27 @@ Where:
   - **`litvinova_2025/`**: Contains contact matrices from Litvinova et al. 2025, also structured by context.
   - **`prem_2017/`**: Contains similar contact matrix files from the Prem 2017 study, broken down by the same contexts (home, work, school, community, all).
   - **`prem_2021/`**: Contains updated contact matrices from the Prem 2021 study, also structured by context.
+
+### US County-Level Coverage
+
+In addition to national and state-level data, this repository includes demographic data for all **3,144 US counties** (and county-equivalents: Alaska boroughs and census areas, Virginia independent cities, and the District of Columbia).
+
+**Population data**: Sourced from the US Census Bureau Population Estimates Program (PEP) for 2023, using the same single-year age groups (0–84+) as the state-level data.
+
+**Contact matrices**: Each county inherits the Mistry 2021 contact matrices from its parent state (state-specific rescaled mixing patterns). County folder structure:
+
+```
+United_States__<StateName>__<CountyName>/
+    ├── demographic/
+    │   └── age_distribution.csv
+    └── contact_matrices/
+        └── mistry_2021/
+            ├── contacts_matrix_all.csv
+            ├── contacts_matrix_home.csv
+            ├── contacts_matrix_work.csv
+            ├── contacts_matrix_school.csv
+            └── contacts_matrix_community.csv
+```
 
 ---
 
