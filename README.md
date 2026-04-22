@@ -23,21 +23,23 @@ When using the contact data provided by the **Epydemix** package please ensure t
 
 A comprehensive list of supported geographies can be found in the [locations.csv](https://github.com/epistorm/epydemix-data/blob/main/locations.csv) file. This file provides detailed information about the available contact matrices and population data for each location. A sample of the file is shown below:
 
-| **location**    | **primary_contact_source** | **contact_sources**       | **population_source** |
-|-----------------|----------------------------|---------------------------|-----------------------|
-| Afghanistan     | prem_2021                  | prem_2021                 | https://population.un.org/wpp/ |
-| Albania         | prem_2021                  | prem_2021\|prem_2017      | https://population.un.org/wpp/ |
-| Algeria         | prem_2021                  | prem_2021\|prem_2017      | https://population.un.org/wpp/ |
-| Andorra         | prem_2017                  | prem_2017                 | https://population.un.org/wpp/ |
-| Angola          | prem_2021                  | prem_2021                 | https://population.un.org/wpp/ |
-| ...             | ...                        | ...                       | ...                   |
+| **location** | **level** | **primary_contact_source** | **contact_sources** | **population_source** |
+|---|---|---|---|---|
+| Afghanistan | 0 | prem_2021 | prem_2021 | https://population.un.org/wpp/ |
+| Albania | 0 | prem_2021 | prem_2021\|prem_2017 | https://population.un.org/wpp/ |
+| United_States | 0 | mistry_2021 | mistry_2021\|prem_2021\|prem_2017\|litvinova_2025 | https://api.census.gov/data/2023/pep/charv |
+| United_States__Alabama | 1 | mistry_2021 | mistry_2021 | https://api.census.gov/data/2023/pep/charv |
+| United_States__New_Hampshire | 1 | mistry_2021 | mistry_2021 | https://api.census.gov/data/2023/pep/charv |
+| Australia__New_South_Wales | 1 | mistry_2021 | mistry_2021 | https://github.com/mobs-lab/mixing-patterns/... |
+| United_States__Alabama__Autauga_County | 2 | mistry_2021 | mistry_2021 | https://api.census.gov/data/2023/pep/charv |
+| ... | ... | ... | ... | ... |
 
 The file contains the following information:
-- **Location Names**: The geographic regions for which contact and demographic data are available.
+- **Location**: The geographic region name, using `_` for spaces and `__` to separate hierarchy levels (see naming convention below).
+- **Level**: Geographic granularity — `0` for country, `1` for state/province/region, `2` for county (US only).
 - **Primary Contact Source**: The default contact matrix source used by **Epydemix** for each location. If a specific contact source isn't specified, **Epydemix** will attempt to import the primary source listed. When available, Mistry 2021 is prioritized as the primary source, followed by Prem 2021, and then Prem 2017.
 - **Contact Sources**: A pipe-separated list of all available contact matrix sources for each location (e.g., `prem_2021|prem_2017`). Some locations may have multiple sources, while others may only have one.
 - **Population Data Source**: The source of demographic data, such as the [United Nations World Population Prospects 2024](https://population.un.org/wpp/) and the [US Census Bureau](https://api.census.gov/data/2023/pep/charv) (2023).
-- **Level**: Geographic granularity — `0` for country, `1` for state/province/region, `2` for county (US only).
 
 #### Location Naming Convention
 
