@@ -177,6 +177,8 @@ model.set_population(population=population)
 
 This repository is versioned using git tags. Each release (e.g., `v1.0.0`) represents a snapshot of the data that can be referenced for reproducibility. The `load_epydemix_population` function in the **epydemix** package points to a specific version of this repository by default, ensuring consistent results across runs. Users can override the version to use a different data release.
 
+For a full history of changes across releases, see the [CHANGELOG](CHANGELOG.md).
+
 ---
 ## Citation
 The paper describing the development of Epydemix is available [here](https://doi.org/10.1371/journal.pcbi.1013735).
